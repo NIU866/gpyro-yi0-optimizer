@@ -1,0 +1,17 @@
+# Runtime scratch & optimization outputs
+work/
+results/
+*.log
+*.tmp
+
+# Gpyro binaries & outputs
+gpyro.exe
+gpyro_propest.exe
+*_summary_*.csv
+*_profile_*.csv
+*.out
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,112 @@
+{
+  "name": "multi_layer_yi0_sprops_bc_ga_demo",
+  "gpyro_exe": "gpyro.exe",
+  "template_deck": "template.data",
+  "freeze_rxns": true,
+  "sensor_depth_mm": 0.5,
+  "ga": {
+    "population_size": 24,
+    "generations": 20,
+    "elitism": 2,
+    "crossover_rate": 0.85,
+    "mutation_rate": 0.15,
+    "mutation_sigma": 0.12,
+    "tournament_size": 3,
+    "concurrency": 4,
+    "seed": 42
+  },
+  "channels": {
+    "TMP": { "phi": 1.0, "eps": 0.05, "t_min": 0 },
+    "CML": { "phi": 1.0, "eps": 0.05, "t_min": 0, "relative_from_tmin": false },
+    "MLR": { "phi": 1.0, "eps": 0.05, "t_min": 0 }
+  },
+  "sprops_rules": [
+    { "keys": ["K0Z", "K0X", "K0Y"], "species": [1, 2, 3], "param": "k_solid" },
+    { "key": "NKZ", "species": [1, 2, 3], "param": "nk_solid" },
+    { "key": "C0", "species": [1, 2, 3], "param": "c_solid" },
+    { "key": "EMIS", "species": [1, 2, 3], "param": "e_solid" },
+    { "keys": ["K0Z", "K0X", "K0Y"], "species": [4], "param": "k_res" },
+    { "key": "EMIS", "species": [4], "param": "e_solid", "offset": 0.08 },
+    { "key": "KAPPA", "species": [1, 2, 3], "param": "abs_mm", "transform": "inv_mm_to_m" }
+  ],
+  "ic": {
+    "mode": "ic_genes",
+    "use_softmax": false,
+    "ncellz": 51,
+    "cuts_mm": [0.0, 1.0, 2.5, 5.0],
+    "layers": [
+      {
+        "fixed": { "4": 0.0 },
+        "genes": [
+          { "species": 1, "param": "L1_c1" },
+          { "species": 2, "param": "L1_c2" },
+          { "species": 3, "param": "L1_c3" }
+        ]
+      },
+      {
+        "fixed": { "4": 0.0 },
+        "genes": [
+          { "species": 1, "param": "L2_c1" },
+          { "species": 2, "param": "L2_c2" },
+          { "species": 3, "param": "L2_c3" }
+        ]
+      },
+      {
+        "fixed": { "4": 0.0 },
+        "genes": [
+          { "species": 1, "param": "L3_c1" },
+          { "species": 2, "param": "L3_c2" },
+          { "species": 3, "param": "L3_c3" }
+        ]
+      }
+    ]
+  },
+  "bc": {
+    "mode": "piecewise_flux",
+    "enforce_nonnegative": true,
+    "hc_front": 10.0,
+    "hc_back": 4.0,
+    "t_inf_k": 300.0,
+    "ramp_param": "ramp"
+  },
+  "genes": [
+    { "name": "k_solid",  "min": 0.10,   "max": 0.25,   "init": 0.16 },
+    { "name": "nk_solid", "min": 0.00,   "max": 1.00,   "init": 0.30 },
+    { "name": "c_solid",  "min": 1300.0, "max": 2200.0, "init": 1700.0 },
+    { "name": "e_solid",  "min": 0.55,   "max": 0.90,   "init": 0.75 },
+    { "name": "k_res",    "min": 0.04,   "max": 0.12,   "init": 0.07 },
+    { "name": "abs_mm",   "min": 0.05,   "max": 0.30,   "init": 0.10 },
+    { "name": "L1_c1",    "min": 0.05,   "max": 0.85,   "init": 0.50 },
+    { "name": "L1_c2",    "min": 0.05,   "max": 0.85,   "init": 0.30 },
+    { "name": "L1_c3",    "min": 0.05,   "max": 0.85,   "init": 0.20 },
+    { "name": "L2_c1",    "min": 0.05,   "max": 0.85,   "init": 0.35 },
+    { "name": "L2_c2",    "min": 0.05,   "max": 0.85,   "init": 0.40 },
+    { "name": "L2_c3",    "min": 0.05,   "max": 0.85,   "init": 0.25 },
+    { "name": "L3_c1",    "min": 0.05,   "max": 0.85,   "init": 0.25 },
+    { "name": "L3_c2",    "min": 0.05,   "max": 0.85,   "init": 0.45 },
+    { "name": "L3_c3",    "min": 0.05,   "max": 0.85,   "init": 0.30 },
+    { "name": "ramp",     "min": 0.20,   "max": 1.00,   "init": 0.50 },
+    { "name": "dq_1",     "min": 0.0,    "max": 40.0,   "init": 15.0 },
+    { "name": "dq_2",     "min": 0.0,    "max": 30.0,   "init": 10.0 },
+    { "name": "dt_1",     "min": 2.0,    "max": 15.0,   "init": 8.0 }
+  ],
+  "cases": [
+    {
+      "id": "case1",
+      "role": "calibration",
+      "q_ext_kw": 35.0,
+      "T0_K": 300.0,
+      "t_stop_s": 30.0,
+      "bc_start_s": 8.0,
+      "bc_nodes": [
+        { "dq_param": "dq_1" },
+        { "dt_param": "dt_1", "dq_param": "dq_2" }
+      ],
+      "exp": {
+        "TMP": "exp_case1_TMP.csv",
+        "CML": "exp_case1_CML.csv",
+        "MLR": "exp_case1_MLR.csv"
+      }
+    }
+  ]
+}

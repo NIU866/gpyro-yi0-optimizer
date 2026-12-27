@@ -1,0 +1,28 @@
+{
+  "name": "gpyro-yi0-optimizer",
+  "version": "1.1.0",
+  "description": "Gpyro脚本（支持优化 SPROPS 物性、分层初始质量分数 YI0（IC/GEOM）和表面热流 BC）",
+  "type": "module",
+  "main": "src/cli.mjs",
+  "bin": {
+    "gpyro-yi0-ga": "./src/cli.mjs"
+  },
+  "scripts": {
+    "dry-run:single": "node src/cli.mjs --config examples/single_layer_yi0/config.json --dry-run",
+    "dry-run:multi": "node src/cli.mjs --config examples/multi_layer_yi0/config.json --dry-run",
+    "optimize": "node src/cli.mjs --config examples/multi_layer_yi0/config.json",
+    "eval": "node src/cli.mjs --config examples/multi_layer_yi0/config.json --eval-only"
+  },
+  "keywords": [
+    "gpyro",
+    "pyrolysis",
+    "genetic-algorithm",
+    "optimization",
+    "yi0",
+    "parameter-estimation"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
